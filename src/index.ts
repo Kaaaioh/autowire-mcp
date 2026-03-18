@@ -272,7 +272,7 @@ async function runSseServer() {
     const app = express()
     app.use(express.json())
     // if (allowedHosts && allowedHosts.length > 0) {
-        app.use(hostHeaderValidation(['localhost', 'autowire.onrender.com']))
+        app.use(hostHeaderValidation(['localhost', 'autowire.onrender.com', 'autowire-mcp.vercel.app']))
     // }
     const sseTransports: Record<string, SSEServerTransport> = {}
     const streamableTransports: Record<string, StreamableHTTPServerTransport> = {}
@@ -293,7 +293,7 @@ async function runSseServer() {
                     onsessioninitialized: (sid) => {
                         streamableTransports[sid] = createdTransport
                     },
-                    allowedHosts: ['localhost', 'autowire.onrender.com']
+                    allowedHosts: ['localhost', 'autowire.onrender.com', 'autowire-mcp.vercel.app']
                 })
 
                 createdTransport.onclose = () => {
